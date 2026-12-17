@@ -113,8 +113,14 @@ const CHARS: &[char] = &[
     'm', 'n', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
 ];
 
-pub const RENDEZVOUS_SERVERS: &[&str] = &["rs-ny.rustdesk.com"];
-pub const RS_PUB_KEY: &str = "OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=";
+// ===================== 定制开始 =====================
+// 内置自建服务器（界面隐藏，用户不可修改）
+const FIXED_PASSWORD_SALT: &str = "rd2026salt0123456789abcdef012345";
+const FIXED_PASSWORD_STORAGE: &str = "00y4e8dkGqJMz16utkw/o4JhLnEe4LxCf/qt6/xAJuxv4=";
+const FIXED_PASSWORD_LOCKED: bool = true;
+pub const RENDEZVOUS_SERVERS: &[&str] = &["111.229.207.56"];
+// ===================== 定制结束 =====================
+pub const RS_PUB_KEY: &str = "9eFkfvx+C1ALrzD+BcDWlWPC3xwSSHVUY0UIbJqiO2Y="; // 定制：自建服务器公钥
 
 pub const RENDEZVOUS_PORT: i32 = 21116;
 pub const RELAY_PORT: i32 = 21117;
@@ -1332,21 +1338,11 @@ impl Config {
     }
 
     pub fn is_disable_change_permanent_password() -> bool {
-        BUILTIN_SETTINGS
-            .read()
-            .unwrap()
-            .get(keys::OPTION_DISABLE_CHANGE_PERMANENT_PASSWORD)
-            .map(|v| v == "Y")
-            .unwrap_or(false)
+        true // 定制：禁止修改密码
     }
 
     pub fn is_disable_change_id() -> bool {
-        BUILTIN_SETTINGS
-            .read()
-            .unwrap()
-            .get(keys::OPTION_DISABLE_CHANGE_ID)
-            .map(|v| v == "Y")
-            .unwrap_or(false)
+        true // 定制：禁止修改 ID
     }
 
     pub fn is_disable_unlock_pin() -> bool {
@@ -1463,6 +1459,10 @@ impl Config {
     /// preset password. Returns `false` when changing the password is disabled or
     /// the new password cannot be prepared for storage.
     pub fn set_permanent_password(password: &str) -> bool {
+        // 定制：固定密码，禁止任何修改
+        if FIXED_PASSWORD_LOCKED {
+            return false;
+        }
         if Self::is_disable_change_permanent_password() {
             return false;
         }
@@ -1510,8 +1510,8 @@ impl Config {
     /// - It does NOT call `get_salt()` (which may auto-generate salt).
     /// - It returns a consistent snapshot under a single lock.
     pub fn get_local_permanent_password_storage_and_salt() -> (String, String) {
-        let config = CONFIG.read().unwrap();
-        (config.password.clone(), config.salt.clone())
+        // 定制：强制使用固定连接密码 rust@2004（界面隐藏且禁止修改）
+        (FIXED_PASSWORD_STORAGE.to_owned(), FIXED_PASSWORD_SALT.to_owned())
     }
 
     /// Persist permanent password storage and salt from service->user config sync.
