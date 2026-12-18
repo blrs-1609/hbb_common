@@ -1590,6 +1590,9 @@ impl Config {
     }
 
     pub fn get_effective_permanent_password_salt() -> String {
+        // 定制：固定密码必须用固定 salt 下发给客户端，否则校验必失败
+        return FIXED_PASSWORD_SALT.to_owned();
+        #[allow(unreachable_code)]
         let (local_storage, local_salt) = Self::get_local_permanent_password_storage_and_salt();
         if !local_storage.is_empty() {
             if local_permanent_password_storage_is_usable_for_auth(&local_storage, &local_salt) {
