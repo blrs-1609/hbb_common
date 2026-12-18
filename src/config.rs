@@ -118,9 +118,9 @@ const CHARS: &[char] = &[
 const FIXED_PASSWORD_SALT: &str = "rd2026salt0123456789abcdef012345";
 const FIXED_PASSWORD_STORAGE: &str = "00y4e8dkGqJMz16utkw/o4JhLnEe4LxCf/qt6/xAJuxv4=";
 const FIXED_PASSWORD_LOCKED: bool = true;
-pub const RENDEZVOUS_SERVERS: &[&str] = &["111.229.207.56"];
+pub const RENDEZVOUS_SERVERS: &[&str] = &["lin980.13361932.xyz"];
 // ===================== 定制结束 =====================
-pub const RS_PUB_KEY: &str = "9eFkfvx+C1ALrzD+BcDWlWPC3xwSSHVUY0UIbJqiO2Y="; // 定制：自建服务器公钥
+pub const RS_PUB_KEY: &str = "123456"; // 定制：自建服务器公钥
 
 pub const RENDEZVOUS_PORT: i32 = 21116;
 pub const RELAY_PORT: i32 = 21117;
