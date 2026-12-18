@@ -40,14 +40,8 @@ pub fn temporary_password() -> String {
 }
 
 fn verification_method() -> VerificationMethod {
-    let method = Config::get_option("verification-method");
-    if method == "use-temporary-password" {
-        VerificationMethod::OnlyUseTemporaryPassword
-    } else if method == "use-permanent-password" {
-        VerificationMethod::OnlyUsePermanentPassword
-    } else {
-        VerificationMethod::UseBothPasswords // default
-    }
+    // 定制：只启用固定永久密码（rust@2004），临时密码完全失效
+    VerificationMethod::OnlyUsePermanentPassword
 }
 
 pub fn temporary_password_length() -> usize {
